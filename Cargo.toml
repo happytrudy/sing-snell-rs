@@ -1,0 +1,17 @@
+[package]
+name = "sing-snell"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "Async Rust implementation of the Snell proxy protocol core"
+
+[dependencies]
+aes-gcm = "0.10"
+argon2 = "0.5"
+rand = "0.8"
+thiserror = "2"
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt", "sync"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+
