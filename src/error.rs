@@ -28,8 +28,18 @@ pub enum Error {
     ServerReply { code: u8, message: String },
     #[error("record authentication failed")]
     RecordAuthentication,
+    #[error("duplicated record salt")]
+    DuplicateSalt,
+    #[error("invalid obfuscation stream: {0}")]
+    InvalidObfs(String),
     #[error("record payload is too large")]
     PayloadTooLarge,
+    #[error("UDP response address must be a literal IP address")]
+    UdpResponseNotIp,
+    #[error("packet connection is closed")]
+    PacketClosed,
+    #[error("reuse session is busy")]
+    ReuseBusy,
     #[error("protocol task ended before the handshake completed")]
     HandshakeClosed,
 }
